@@ -1,11 +1,11 @@
 using System;
 using UnityEngine;
 
-public class ThermalCamera : POI, IAmDisarmable
+public class ThermalCamera : POI, IAmDetectable, IAmDisarmable
 {
     public string placedById;
     public Soldier placedBy;
-    public int facingX, facingY;
+    public int c, facingX, facingY;
     public float beamHeight, beamWidth;
     public Beam beam;
 
@@ -14,7 +14,7 @@ public class ThermalCamera : POI, IAmDisarmable
         placedBy = SoldierManager.Instance.FindSoldierById(placedById);
     }
 
-    public ThermalCamera Init(Vector3 location, Tuple<int, int, string> otherDetails)
+    public ThermalCamera Init(Vector3 location, Tuple<int, int, int, string> otherDetails)
     {
         id = GenerateGuid();
         poiType = "thermalcam";
@@ -23,9 +23,10 @@ public class ThermalCamera : POI, IAmDisarmable
         z = (int)location.z;
         MapPhysicalPosition(x, y, z);
 
-        facingX = otherDetails.Item1;
-        facingY = otherDetails.Item2;
-        placedById = otherDetails.Item3;
+        c = otherDetails.Item1;
+        facingX = otherDetails.Item2;
+        facingY = otherDetails.Item3;
+        placedById = otherDetails.Item4;
         placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         
         beamHeight = GetBeamSize();
@@ -48,6 +49,7 @@ public class ThermalCamera : POI, IAmDisarmable
             z = Convert.ToInt32(details["z"]);
             MapPhysicalPosition(x, y, z);
 
+            c = Convert.ToInt32(details["c"]);
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
             placedById = (string)details["placedById"];
@@ -68,6 +70,7 @@ public class ThermalCamera : POI, IAmDisarmable
             { "x", x },
             { "y", y },
             { "z", z },
+            { "c", c },
             { "facingX", facingX },
             { "facingY", facingY },
             { "placedById", placedById },
@@ -88,7 +91,8 @@ public class ThermalCamera : POI, IAmDisarmable
 
         return 1.5f;
     }
-
+    public int ActiveC
+    { get { return c; } }
     public Sprite DisarmImage { get { return poiPortrait; } }
 
     [SerializeField]

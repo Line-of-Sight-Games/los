@@ -1376,7 +1376,7 @@ public class GameManager : MonoBehaviour, IDataPersistence
                 useThermalCam.itemUsed.UseItem(useThermalCam.itemUsedIcon, useThermalCam.itemUsedOn, useThermalCam.soldierUsedOn);
                 
                 SetLosCheckAllEnemies("losChange|thermalCamActive"); //loscheckallenemies
-                Instantiate(POIManager.Instance.thermalCamPrefab).Init(new(x, y, z), Tuple.Create(fx, fy, ActiveSoldier.Instance.S.Id));
+                Instantiate(POIManager.Instance.thermalCamPrefab).Init(new(x, y, z), Tuple.Create(ActiveSoldier.Instance.S.ActiveC, fx, fy, ActiveSoldier.Instance.S.Id));
 
                 ActiveSoldier.Instance.S.PerformLoudAction(10);
                 MenuManager.Instance.CloseThermalCamUI();

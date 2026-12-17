@@ -24,7 +24,7 @@ public class InfiniteItemSlot : MonoBehaviour
 
     private void OnDisable()
     {
-        linkedItem.DestroyItem(null);
+        Destroy(linkedItem.gameObject);
         linkedSlot.ClearItemIcon();
     }
 }
