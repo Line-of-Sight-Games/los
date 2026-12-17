@@ -319,10 +319,6 @@ public class DataPersistenceManager : MonoBehaviour
         }
 
         coreDataHandler.Save(gameData);
-
-        Debug.Log("Game saved successfully.");
-        Debug.Log($"Saved XP Alerts: {gameData.allXpAlertIds?.Count ?? 0}");
-        Debug.Log($"XP Alert Details: {gameData.allXpAlertDetails?.Count ?? 0}");
     }
 
     // --------------------------------------------------

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class DeploymentBeacon : POI, IDataPersistence, IAmDisarmable
+public class DeploymentBeacon : POI, IAmDisarmable
 {
     public string placedById;
     public Soldier placedBy;
@@ -27,7 +27,7 @@ public class DeploymentBeacon : POI, IDataPersistence, IAmDisarmable
         return this;
     }
 
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -45,7 +45,7 @@ public class DeploymentBeacon : POI, IDataPersistence, IAmDisarmable
         isDataLoaded = true;
     }
 
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -67,6 +67,6 @@ public class DeploymentBeacon : POI, IDataPersistence, IAmDisarmable
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }
 

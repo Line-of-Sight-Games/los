@@ -1,11 +1,8 @@
 using System;
-using System.Collections;
-using System.Threading;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class Claymore : POI, IDataPersistence, IExplosive, IAmDetectable, IAmDisarmable
+public class Claymore : POI, IExplosive, IAmDetectable, IAmDisarmable
 {
     public bool triggered;
     public bool revealed;
@@ -41,7 +38,7 @@ public class Claymore : POI, IDataPersistence, IExplosive, IAmDetectable, IAmDis
 
         return this;
     }
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -64,7 +61,7 @@ public class Claymore : POI, IDataPersistence, IExplosive, IAmDetectable, IAmDis
         isDataLoaded = true;
     }
 
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -161,5 +158,5 @@ public class Claymore : POI, IDataPersistence, IExplosive, IAmDetectable, IAmDis
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }

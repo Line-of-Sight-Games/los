@@ -70,14 +70,32 @@ public class CreateSoldiers : MonoBehaviour, IDataPersistence
 		isDataLoaded = true;
 	}
 
-	public void SaveData(ref GameData data)
-	{
-		//save soldiers
-		IEnumerable<Soldier> allSoldiers = FindObjectsByType<Soldier>();
-		foreach (Soldier soldier in allSoldiers)
-			allSoldierIds.Add(soldier.id);
+    public void SaveData(ref GameData data)
+    {
+        // Ensure the collections exist.
+        if (data.allSoldiersIds == null)
+            data.allSoldiersIds = new List<string>();
 
-		data.allSoldiersIds = allSoldierIds;
+        if (data.allSoldiersDetails == null)
+            data.allSoldiersDetails = new Dictionary<string, Dictionary<string, object>>();
+
+        // Find every soldier currently in the scene.
+        Soldier[] soldiers = FindObjectsByType<Soldier>();
+
+        foreach (Soldier soldier in soldiers)
+        {
+            if (soldier == null || string.IsNullOrEmpty(soldier.id))
+                continue;
+
+            // Register the soldier ID.
+            if (!data.allSoldiersIds.Contains(soldier.id))
+                data.allSoldiersIds.Add(soldier.id);
+
+            // Save the soldier's individual details.
+            soldier.SaveData(ref data);
+        }
+
+        Debug.Log($"CreateSoldiers saved {soldiers.Length} soldiers.");
     }
     void Start()
     {

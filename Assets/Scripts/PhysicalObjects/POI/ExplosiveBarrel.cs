@@ -1,11 +1,8 @@
 using System;
-using System.Collections;
-using System.Threading;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class ExplosiveBarrel : POI, IDataPersistence, IAmShootable, IExplosive
+public class ExplosiveBarrel : POI, IAmShootable, IExplosive
 {
     public bool triggered;
     public bool exploded;
@@ -23,7 +20,7 @@ public class ExplosiveBarrel : POI, IDataPersistence, IAmShootable, IExplosive
         return this;
     }
 
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -39,7 +36,7 @@ public class ExplosiveBarrel : POI, IDataPersistence, IAmShootable, IExplosive
         isDataLoaded = true;
     }
 
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -103,5 +100,5 @@ public class ExplosiveBarrel : POI, IDataPersistence, IAmShootable, IExplosive
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }

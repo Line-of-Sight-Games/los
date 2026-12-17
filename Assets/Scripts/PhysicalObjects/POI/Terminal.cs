@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Terminal : POI, IDataPersistence
+public class Terminal : POI
 {
     public string terminalType;
     public bool terminalEnabled;
@@ -33,7 +33,7 @@ public class Terminal : POI, IDataPersistence
         return this;
     }
 
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -64,7 +64,7 @@ public class Terminal : POI, IDataPersistence
         isDataLoaded = true;
     }
 
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -101,6 +101,6 @@ public class Terminal : POI, IDataPersistence
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }
 

@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEditor;
 using UnityEngine;
 
-public class BinocularBeam : POI, IDataPersistence
+public class BinocularBeam : POI
 {
     public string placedById;
     public Soldier placedBy;
@@ -43,7 +43,7 @@ public class BinocularBeam : POI, IDataPersistence
 
         return this;
     }
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -65,7 +65,7 @@ public class BinocularBeam : POI, IDataPersistence
 
         isDataLoaded = true;
     }
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -107,5 +107,5 @@ public class BinocularBeam : POI, IDataPersistence
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }

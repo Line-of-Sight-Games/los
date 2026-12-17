@@ -115,18 +115,35 @@ public class ItemManager : MonoBehaviour, IDataPersistence
         isDataLoaded = true;
     }
 
+
     public void SaveData(ref GameData data)
     {
-        allItemIds.Clear();
-        data.allItemIds.Clear();
+        if (data.allItemIds == null)
+            data.allItemIds = new List<string>();
 
-        IEnumerable<Item> allItems = FindObjectsByType<Item>();
-        foreach (Item item in allItems)
-            if (!allItemIds.Contains(item.id))
-                allItemIds.Add(item.id);
+        if (data.allItemDetails == null)
+            data.allItemDetails = new Dictionary<string, Dictionary<string, object>>();
 
-        data.allItemIds = allItemIds;
+        Item[] items = FindObjectsByType<Item>(FindObjectsInactive.Include);
+
+        foreach (Item item in items)
+        {
+            if (item == null || string.IsNullOrEmpty(item.id))
+                continue;
+
+            // Register item ID.
+            if (!data.allItemIds.Contains(item.id))
+                data.allItemIds.Add(item.id);
+
+            // Save individual item details.
+            item.SaveData(ref data);
+        }
+
+        allItemIds = new List<string>(data.allItemIds);
+
+        Debug.Log($"ItemManager saved {items.Length} items.");
     }
+
 
     public void AssignItemsToOwners()
     {
@@ -186,12 +203,13 @@ public class ItemManager : MonoBehaviour, IDataPersistence
     }
     public void DestroyItem(Item item)
     {
-        Destroy(item.gameObject);
-        RefreshItemList();
+        item.isDestroyed = true;
+        item.gameObject.SetActive(false);
     }
     public void RefreshItemList()
     {
         allItems = FindObjectsByType<Item>().ToList();
+        allItemIds = allItems.Select(item => item.id).ToList();
     }
     public Item FindItemById(string searchId)
     {

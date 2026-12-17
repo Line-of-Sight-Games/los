@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class TabunCloud : POI, IDataPersistence
+public class TabunCloud : POI
 {
     public int turnsUntilDissipation;
     public List<string> alliesAffected, enemiesAffected;
@@ -35,7 +35,7 @@ public class TabunCloud : POI, IDataPersistence
     {
         placedBy = SoldierManager.Instance.FindSoldierById(placedById);
     }
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -55,7 +55,7 @@ public class TabunCloud : POI, IDataPersistence
 
         isDataLoaded = true;
     }
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -106,5 +106,5 @@ public class TabunCloud : POI, IDataPersistence
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }

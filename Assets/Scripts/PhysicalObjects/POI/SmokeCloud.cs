@@ -1,14 +1,10 @@
 using Newtonsoft.Json.Linq;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.Contracts;
 using System.Linq;
-using System.Threading;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class SmokeCloud : POI, IDataPersistence
+public class SmokeCloud : POI
 {
     public int turnsUntilDissipation;
     public List<string> alliesAffected, enemiesAffected;
@@ -39,7 +35,7 @@ public class SmokeCloud : POI, IDataPersistence
     {
         placedBy = SoldierManager.Instance.FindSoldierById(placedById);
     }
-    public void LoadData(GameData data)
+    public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
@@ -60,7 +56,7 @@ public class SmokeCloud : POI, IDataPersistence
         isDataLoaded = true;
     }
 
-    public void SaveData(ref GameData data)
+    public override void SaveData(ref GameData data)
     {
         details = new()
         {
@@ -111,5 +107,5 @@ public class SmokeCloud : POI, IDataPersistence
 
     [SerializeField]
     private bool isDataLoaded;
-    public bool IsDataLoaded { get { return isDataLoaded; } }
+    public override bool IsDataLoaded { get { return isDataLoaded; } }
 }

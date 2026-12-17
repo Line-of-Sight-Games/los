@@ -147,18 +147,36 @@ public class POIManager : MonoBehaviour, IDataPersistence
 
         isDataLoaded = true;
     }
+
     public void SaveData(ref GameData data)
     {
-        allPOIIds.Clear();
-        data.allPOIIds.Clear();
+        if (data.allPOIIds == null)
+            data.allPOIIds = new List<string>();
 
-        IEnumerable<POI> allPOIs = FindObjectsByType<POI>();
-        foreach (POI poi in allPOIs)
-            if (!allPOIIds.Contains(poi.id))
-                allPOIIds.Add(poi.id);
+        if (data.allPOIDetails == null)
+            data.allPOIDetails =
+                new Dictionary<string, Dictionary<string, object>>();
 
-        data.allPOIIds = allPOIIds;
+        POI[] pois = FindObjectsByType<POI>();
+
+        foreach (POI poi in pois)
+        {
+            if (poi == null || string.IsNullOrEmpty(poi.id))
+                continue;
+
+            // Register POI ID.
+            if (!data.allPOIIds.Contains(poi.id))
+                data.allPOIIds.Add(poi.id);
+
+            // Save individual POI details.
+            poi.SaveData(ref data);
+        }
+
+        allPOIIds = new List<string>(data.allPOIIds);
+
+        Debug.Log($"POIManager saved {pois.Length} POIs.");
     }
+
     public void DestroyPOI(POI poi)
     {
         Destroy(poi.gameObject);

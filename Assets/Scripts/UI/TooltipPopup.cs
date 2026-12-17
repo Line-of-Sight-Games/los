@@ -13,6 +13,11 @@ public class TooltipPopup : MonoBehaviour
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text locationText;
 
+    [Header("POI Contents")]
+    [SerializeField] private GameObject contentsSection;
+    [SerializeField] private Transform contentsParent;
+    [SerializeField] private GameObject itemPortraitPrefab;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -37,6 +42,8 @@ public class TooltipPopup : MonoBehaviour
 
         // Soldier coordinates are stored in battlefield coordinates.
         locationText.SetText($"X: {soldier.X}, Y: {soldier.Y}, Z: {soldier.Z}");
+
+        DisplayObjectInventory(soldier);
 
         panel.SetActive(true);
     }
@@ -71,8 +78,73 @@ public class TooltipPopup : MonoBehaviour
 
         locationText.SetText($"X: {poi.X}, Y: {poi.Y}, Z: {poi.Z}");
 
+        DisplayObjectInventory(poi);
+
         panel.SetActive(true);
     }
+
+
+    private void DisplayObjectInventory(PhysicalObject physicalObject)
+    {
+        if (physicalObject is IHaveInventory inventoryOwner)
+        {
+            DisplayInventory(inventoryOwner);
+        }
+        else
+        {
+            DisplayInventory(null);
+        }
+    }
+
+
+    private void DisplayInventory(IHaveInventory inventoryOwner)
+    {
+        // Clear previous portraits.
+        foreach (Transform child in contentsParent)
+        {
+            Destroy(child.gameObject);
+        }
+
+        // Hide contents if the object has no inventory.
+        if (inventoryOwner == null || inventoryOwner.Inventory == null)
+        {
+            contentsSection.SetActive(false);
+            return;
+        }
+
+        contentsSection.SetActive(true);
+
+        // Display every item in the inventory.
+        foreach (Item item in inventoryOwner.Inventory.AllItems)
+        {
+            if (item == null)
+                continue;
+
+            GameObject portraitObject = Instantiate(
+                itemPortraitPrefab,
+                contentsParent
+            );
+
+            ItemPortrait portrait =
+                portraitObject.GetComponent<ItemPortrait>();
+
+            if (portrait != null)
+            {
+                portrait.Init(item);
+            }
+            else
+            {
+                Debug.LogError(
+                    "ItemPortrait prefab is missing ItemPortrait component!"
+                );
+
+                Destroy(portraitObject);
+            }
+        }
+    }
+
+
+
 
     public void Show(Item item)
     {
@@ -87,6 +159,8 @@ public class TooltipPopup : MonoBehaviour
 
         // Display battlefield coordinates.
         locationText.SetText($"X: {item.X}, Y: {item.Y}, Z: {item.Z}");
+
+        DisplayObjectInventory(item);
 
         // Activate the tooltip panel, not the overall parent.
         panel.SetActive(true);

@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using System;
 
-public class POI : PhysicalObject
+public class POI : PhysicalObject, IDataPersistence
 {
     [NonSerialized] public Dictionary<string, object> details;
     public string poiType;
@@ -24,4 +24,13 @@ public class POI : PhysicalObject
             _ => allPortraits.options[0].image,
         };
     }
+    public virtual void SaveData(ref GameData data)
+    {
+    }
+
+    public virtual void LoadData(GameData data)
+    {
+    }
+
+    public virtual bool IsDataLoaded { get; }
 }

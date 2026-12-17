@@ -116,15 +116,38 @@ public class SoldierManager : MonoBehaviour, IDataPersistence
         isDataLoaded = true;
     }
 
+
     public void SaveData(ref GameData data)
     {
-        IEnumerable<Soldier> allSoldiers = FindObjectsByType<Soldier>();
-        foreach (Soldier soldier in allSoldiers)
-            if (!allSoldierIds.Contains(soldier.id))
-                allSoldierIds.Add(soldier.id);
+        // Ensure the collections exist.
+        if (data.allSoldiersIds == null)
+            data.allSoldiersIds = new List<string>();
 
-        data.allSoldiersIds = allSoldierIds;
+        if (data.allSoldiersDetails == null)
+            data.allSoldiersDetails = new Dictionary<string, Dictionary<string, object>>();
+
+        // Find every soldier currently in the scene.
+        Soldier[] soldiers = FindObjectsByType<Soldier>();
+
+        foreach (Soldier soldier in soldiers)
+        {
+            if (soldier == null || string.IsNullOrEmpty(soldier.id))
+                continue;
+
+            // Register the soldier ID.
+            if (!data.allSoldiersIds.Contains(soldier.id))
+                data.allSoldiersIds.Add(soldier.id);
+
+            // Save the soldier's individual details.
+            soldier.SaveData(ref data);
+        }
+
+        // Update the manager's own list.
+        allSoldierIds = new List<string>(data.allSoldiersIds);
+
+        Debug.Log($"SoldierManager saved {soldiers.Length} soldiers.");
     }
+
 
     public void RefreshSoldierList()
     {

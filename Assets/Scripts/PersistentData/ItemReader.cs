@@ -48,7 +48,7 @@ public class ItemReader : MonoBehaviour
         public int ShortCovDamage;
         public int MedCovDamage;
         public int LongCovDamage;
-        public Dictionary<string, string> InventorySlots;
+        [SerializeField] public Dictionary<string, string> InventorySlots;
     }
 
     [System.Serializable]
