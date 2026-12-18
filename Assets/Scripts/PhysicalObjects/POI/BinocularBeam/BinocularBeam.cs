@@ -5,8 +5,6 @@ using UnityEngine;
 
 public class BinocularBeam : POI
 {
-    public string placedById;
-    public Soldier placedBy;
     public int facingX, facingY;
     public float beamHeight, beamWidth;
     public Beam beam;

@@ -2175,16 +2175,19 @@ public class MenuManager : MonoBehaviour, IDataPersistence
                             SoundManager.Instance.PlayZombieDetectSoldier(detector);
                     }
                 }
-                else if (child.GetComponent<ClaymoreAlertLOS>() != null)
+                else if (child.GetComponent<POIAlertLOS>() != null)
                 {
-                    ClaymoreAlertLOS cAlert = child.GetComponent<ClaymoreAlertLOS>();
-                    Soldier detector = cAlert.soldier;
-                    Claymore claymore = cAlert.claymore;
+                    POIAlertLOS pAlert = child.GetComponent<POIAlertLOS>();
+                    Soldier detector = pAlert.soldier;
+                    POI poi = pAlert.poi;
 
                     //play claymore detect dialogue
-                    SoundManager.Instance.PlaySoldierDetectClaymore(detector);
+                    if (poi.poiType.Equals("claymore"))
+                    {
+                        SoundManager.Instance.PlaySoldierDetectClaymore(detector);
+                    }
 
-                    claymore.revealed = true;
+                    poi.revealed = true;
                 }
                 else if (child.GetComponent<ThermalCamAlertLOS>() != null)
                 {

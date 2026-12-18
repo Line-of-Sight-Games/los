@@ -1,12 +1,12 @@
 using UnityEngine;
 
-public class ClaymoreBodyCollider : BaseBodyCollider
+public class POIBodyCollider : BaseBodyCollider
 {
-    public Claymore linkedClaymore;
+    public POI linkedPOI;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        linkedBody = linkedClaymore;
+        linkedBody = linkedPOI;
     }
 
     // Update is called once per frame
@@ -15,9 +15,9 @@ public class ClaymoreBodyCollider : BaseBodyCollider
         
     }
 
-    public Claymore LinkedClaymore 
+    public POI LinkedPOI 
     { 
-        get { return linkedClaymore; } 
-        set { linkedClaymore = value; } 
+        get { return linkedPOI; } 
+        set { linkedPOI = value; } 
     }
 }

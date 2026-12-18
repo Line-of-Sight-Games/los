@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class DeploymentBeacon : POI, IAmDisarmable
 {
-    public string placedById;
-    public Soldier placedBy;
 
     private void Update()
     {

@@ -1,11 +1,9 @@
 using System;
 using UnityEngine;
 
-public class ThermalCamera : POI, IAmDetectable, IAmDisarmable
+public class ThermalCamera : POI, IAmDisarmable
 {
-    public string placedById;
-    public Soldier placedBy;
-    public int c, facingX, facingY;
+    public int facingX, facingY;
     public float beamHeight, beamWidth;
     public Beam beam;
 
@@ -52,6 +50,7 @@ public class ThermalCamera : POI, IAmDetectable, IAmDisarmable
             c = Convert.ToInt32(details["c"]);
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
+            revealed = (bool)details["revealed"];
             placedById = (string)details["placedById"];
             beamHeight = Convert.ToInt32(details["beamHeight"]);
             beamWidth = Convert.ToInt32(details["beamWidth"]);
@@ -91,8 +90,6 @@ public class ThermalCamera : POI, IAmDetectable, IAmDisarmable
 
         return 1.5f;
     }
-    public int ActiveC
-    { get { return c; } }
     public Sprite DisarmImage { get { return poiPortrait; } }
 
     [SerializeField]

@@ -8,8 +8,6 @@ public class SmokeCloud : POI
 {
     public int turnsUntilDissipation;
     public List<string> alliesAffected, enemiesAffected;
-    public string placedById;
-    public Soldier placedBy;
     public SphereCollider innerCloud;
     public SphereCollider outerCloud;
 

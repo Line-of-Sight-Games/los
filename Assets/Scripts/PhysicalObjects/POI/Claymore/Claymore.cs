@@ -2,15 +2,11 @@ using System;
 using TMPro;
 using UnityEngine;
 
-public class Claymore : POI, IExplosive, IAmDetectable, IAmDisarmable
+public class Claymore : POI, IExplosive, IAmDisarmable
 {
     public bool triggered;
-    public bool revealed;
     public bool exploded;
-    public int c, facingX, facingY;
-    public string placedById;
-    public Soldier placedBy;
-    public Renderer renderer;
+    public int facingX, facingY;
 
     private void Update()
     {
@@ -147,8 +143,6 @@ public class Claymore : POI, IExplosive, IAmDetectable, IAmDisarmable
         }
         return false;
     }
-    public int ActiveC
-    { get { return c; } }
 
     public bool Triggered 
     { get { return triggered; } set { triggered = value; } }

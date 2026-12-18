@@ -49,18 +49,18 @@ public class BinocularBeamTriggerCollider : SoldierTriggerCollider
                         }
                     }
                 }
-                else if (bodyThatEntered.TryGetComponent(out ClaymoreBodyCollider claymoreThatEntered))
+                else if (bodyThatEntered.TryGetComponent(out POIBodyCollider poiThatEntered))
                 {
                     Soldier detector = LinkedSoldier;
-                    Claymore claymore = claymoreThatEntered.LinkedClaymore;
-                    if (detector.IsOppositeTeamAs(claymore.placedBy))
+                    POI poi = poiThatEntered.LinkedPOI;
+                    if (detector.IsOppositeTeamAs(poi.placedBy))
                     {
-                        if (!claymore.revealed)
+                        if (!poi.revealed)
                         {
-                            if (detector.stats.P.Val > claymore.ActiveC)
+                            if (detector.stats.P.Val > poi.ActiveC)
                             {
-                                MenuManager.Instance.detectionUI.LOSAlertSoldierClaymore(detector, claymore);
-                                //print($"{claymoreThatEntered.LinkedClaymore} ({claymoreThatEntered.LinkedClaymore.X},{claymoreThatEntered.LinkedClaymore.Y},{claymoreThatEntered.LinkedClaymore.Z}) entered the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
+                                MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
+                                //print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) entered the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
                             }
                         }
                     }
@@ -92,18 +92,18 @@ public class BinocularBeamTriggerCollider : SoldierTriggerCollider
                         }
                     }
                 }
-                else if (bodyThatStayed.TryGetComponent(out ClaymoreBodyCollider claymoreThatStayed))
+                else if (bodyThatStayed.TryGetComponent(out POIBodyCollider poiThatStayed))
                 {
                     Soldier detector = LinkedSoldier;
-                    Claymore claymore = claymoreThatStayed.LinkedClaymore;
-                    if (detector.IsOppositeTeamAs(claymore.placedBy))
+                    POI poi = poiThatStayed.LinkedPOI;
+                    if (detector.IsOppositeTeamAs(poi.placedBy))
                     {
-                        if (!claymore.revealed)
+                        if (!poi.revealed)
                         {
-                            if (detector.stats.P.Val > claymore.ActiveC)
+                            if (detector.stats.P.Val > poi.ActiveC)
                             {
-                                MenuManager.Instance.detectionUI.LOSAlertSoldierClaymore(detector, claymore);
-                                //print($"{claymoreThatStayed.LinkedClaymore} ({claymoreThatStayed.LinkedClaymore.X},{claymoreThatStayed.LinkedClaymore.Y},{claymoreThatStayed.LinkedClaymore.Z}) stayed in the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatStayed)}");
+                                MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
+                                //print($"{poiThatStayed.LinkedPOI} ({poiThatStayed.LinkedPOI.X},{poiThatStayed.LinkedPOI.Y},{poiThatStayed.LinkedPOI.Z}) stayed in the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatStayed)}");
                             }
                         }
                     }

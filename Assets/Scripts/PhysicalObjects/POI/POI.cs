@@ -3,11 +3,16 @@ using TMPro;
 using UnityEngine;
 using System;
 
-public class POI : PhysicalObject, IDataPersistence
+public class POI : PhysicalObject, IAmDetectable, IDataPersistence
 {
     [NonSerialized] public Dictionary<string, object> details;
     public string poiType;
+    public string placedById; 
+    public Soldier placedBy;
     public Sprite poiPortrait;
+    public int c;
+    public bool revealed;
+    public Renderer renderer;
 
     public Sprite LoadPortrait(string portraitType)
     {
@@ -33,4 +38,7 @@ public class POI : PhysicalObject, IDataPersistence
     }
 
     public virtual bool IsDataLoaded { get; }
+
+    public int ActiveC
+    { get { return c; } }
 }

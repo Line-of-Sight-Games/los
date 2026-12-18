@@ -10,9 +10,9 @@ public class TileRadiusCollider : SoldierTriggerCollider
             {
                 //print($"{soldierThatEntered.LinkedSoldier.soldierName} entered the TileRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
             }
-            else if (TryGetComponent(out ClaymoreBodyCollider claymoreThatEntered))
+            else if (TryGetComponent(out POIBodyCollider poiThatEntered))
             {
-                //print($"{claymoreThatEntered.LinkedClaymore} ({claymoreThatEntered.LinkedClaymore.X},{claymoreThatEntered.LinkedClaymore.Y},{claymoreThatEntered.LinkedClaymore.Z}) entered the TileRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
+                print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) entered the TileRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
             }
         }
     }
@@ -24,9 +24,9 @@ public class TileRadiusCollider : SoldierTriggerCollider
             {
                 //print($"{soldierThatEntered.LinkedSoldier.soldierName} exited the TileRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
             }
-            else if (TryGetComponent(out ClaymoreBodyCollider claymoreThatEntered))
+            else if (TryGetComponent(out POIBodyCollider poiThatEntered))
             {
-                //print($"{claymoreThatEntered.LinkedClaymore} ({claymoreThatEntered.LinkedClaymore.X},{claymoreThatEntered.LinkedClaymore.Y},{claymoreThatEntered.LinkedClaymore.Z}) exited the TileRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
+                print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) exited the TileRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
             }
         }
     }

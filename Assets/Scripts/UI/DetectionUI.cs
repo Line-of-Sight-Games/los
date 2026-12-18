@@ -8,11 +8,11 @@ public class DetectionUI : MonoBehaviour
 {
     public Transform detectionAlertsPanel;
     public List<SoldierAlertLOS> allSoldierDetectionAlerts;
-    public List<ClaymoreAlertLOS> allClaymoreDetectionAlerts;
+    public List<POIAlertLOS> allPOIDetectionAlerts;
     public List<ThermalCamAlertLOS> allThermalCamDetectionAlerts;
 
     public SoldierAlertLOS soldierAlertLOSPrefab;
-    public ClaymoreAlertLOS claymoreAlertLosPrefab;
+    public POIAlertLOS poiAlertLosPrefab;
     public ThermalCamAlertLOS thermalCamAlertLosPrefab;
 
     public GameObject illusionistButton;
@@ -115,30 +115,30 @@ public class DetectionUI : MonoBehaviour
 
 
     //los alarts claymore
-    public bool LOSAlertClaymoreAlreadyExists(Soldier s1, Claymore c)
+    public bool LOSAlertPOIAlreadyExists(Soldier s1, POI poi)
     {
-        foreach (ClaymoreAlertLOS alert in allClaymoreDetectionAlerts)
+        foreach (POIAlertLOS alert in allPOIDetectionAlerts)
         {
-            if (alert.soldier == s1 && alert.claymore == c) //alert already exists
+            if (alert.soldier == s1 && alert.poi == poi) //alert already exists
                 return true;
         }
         return false;
     }
-    public ClaymoreAlertLOS CreateLOSAlertClaymore(Soldier s1, Claymore c)
+    public POIAlertLOS CreateLOSAlertPOI(Soldier s1, POI poi)
     {
         //create and add to list
-        ClaymoreAlertLOS detectionAlert = Instantiate(claymoreAlertLosPrefab, detectionAlertsPanel).Init(s1, c);
-        allClaymoreDetectionAlerts.Add(detectionAlert);
+        POIAlertLOS detectionAlert = Instantiate(poiAlertLosPrefab, detectionAlertsPanel).Init(s1, poi);
+        allPOIDetectionAlerts.Add(detectionAlert);
 
         //try to open detectionUI
         MenuManager.Instance.StartCoroutine(MenuManager.Instance.OpenDetectionAlertUI());
 
         return detectionAlert;
     }
-    public void LOSAlertSoldierClaymore(Soldier detector, Claymore claymore)
+    public void LOSAlertSoldierPOI(Soldier detector, POI poi)
     {
-        if (!LOSAlertClaymoreAlreadyExists(detector, claymore))
-            CreateLOSAlertClaymore(detector, claymore);
+        if (!LOSAlertPOIAlreadyExists(detector, poi))
+            CreateLOSAlertPOI(detector, poi);
     }
 
 
@@ -234,14 +234,14 @@ public class DetectionUI : MonoBehaviour
         //destory physical objects
         foreach (SoldierAlertLOS alert in allSoldierDetectionAlerts)
             Destroy(alert.gameObject);
-        foreach (ClaymoreAlertLOS alert in allClaymoreDetectionAlerts)
+        foreach (POIAlertLOS alert in allPOIDetectionAlerts)
             Destroy(alert.gameObject);
         foreach (ThermalCamAlertLOS alert in allThermalCamDetectionAlerts)
             Destroy(alert.gameObject);
 
         //clear lists
         allSoldierDetectionAlerts.Clear();
-        allClaymoreDetectionAlerts.Clear();
+        allPOIDetectionAlerts.Clear();
         allThermalCamDetectionAlerts.Clear();
     }
 }
