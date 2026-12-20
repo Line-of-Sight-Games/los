@@ -60,7 +60,7 @@ public class BinocularBeamTriggerCollider : SoldierTriggerCollider
                             if (detector.stats.P.Val > poi.ActiveC)
                             {
                                 MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
-                                //print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) entered the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
+                                print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) entered the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
                             }
                         }
                     }
@@ -103,7 +103,7 @@ public class BinocularBeamTriggerCollider : SoldierTriggerCollider
                             if (detector.stats.P.Val > poi.ActiveC)
                             {
                                 MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
-                                //print($"{poiThatStayed.LinkedPOI} ({poiThatStayed.LinkedPOI.X},{poiThatStayed.LinkedPOI.Y},{poiThatStayed.LinkedPOI.Z}) stayed in the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatStayed)}");
+                                print($"{poiThatStayed.LinkedPOI} ({poiThatStayed.LinkedPOI.X},{poiThatStayed.LinkedPOI.Y},{poiThatStayed.LinkedPOI.Z}) stayed in the binocular beam of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatStayed)}");
                             }
                         }
                     }

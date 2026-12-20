@@ -954,7 +954,6 @@ public class Item : PhysicalObject, IDataPersistence, IHaveInventory
                 if (charges <= 0)
                 {
                     ConsumeItem();
-                    Destroy(linkedIcon.gameObject);
                 }
             }
         }

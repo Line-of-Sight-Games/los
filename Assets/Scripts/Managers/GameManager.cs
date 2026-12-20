@@ -554,6 +554,9 @@ public class GameManager : MonoBehaviour, IDataPersistence
                 s.GenerateAP();
             }
         }
+
+        //save game at start of turn
+        DataPersistenceManager.Instance.SaveGame();
     }
     public void StartRound()
     {
