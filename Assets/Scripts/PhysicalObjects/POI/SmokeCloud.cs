@@ -32,22 +32,17 @@ public class SmokeCloud : POI
 
     public override void LoadData(GameData data)
     {
+        base.LoadData(data);
+
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            //load position
-            poiType = (string)details["poiType"];
-            x = Convert.ToInt32(details["x"]);
-            y = Convert.ToInt32(details["y"]);
-            z = Convert.ToInt32(details["z"]);
-            terrainOn = (string)details["terrainOn"];
-            transform.position = new Vector3(x - 0.5f, z + 0.2f, y - 0.5f);
             turnsUntilDissipation = Convert.ToInt32(details["turnsUntilDissipation"]);
             alliesAffected = (details["alliesAffected"] as JArray).Select(token => token.ToString()).ToList();
             enemiesAffected = (details["enemiesAffected"] as JArray).Select(token => token.ToString()).ToList();
-            placedById = (string)details["placedById"];
 
             //dynamic loading
             MapPhysicalPosition(x, y, z);
+            transform.position = new Vector3(x - 0.5f, z + 0.2f, y - 0.5f);
             poiPortrait = LoadPortrait(poiType);
             placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         }
@@ -57,24 +52,13 @@ public class SmokeCloud : POI
 
     public override void SaveData(ref GameData data)
     {
-        details = new()
-        {
-            { "poiType", poiType },
-            { "x", x },
-            { "y", y },
-            { "z", z },
-            { "terrainOn", terrainOn },
-            { "turnsUntilDissipation", turnsUntilDissipation },
-            { "alliesAffected", alliesAffected },
-            { "enemiesAffected", enemiesAffected },
-            { "placedById", placedById }
-        };
+        base.SaveData(ref data);
 
-        //add the item in
-        if (data.allPOIDetails.ContainsKey(id))
-            data.allPOIDetails.Remove(id);
+        details.Add("turnsUntilDissipation", turnsUntilDissipation);
+        details.Add("alliesAffected", alliesAffected);
+        details.Add("enemiesAffected", enemiesAffected);
 
-        data.allPOIDetails.Add(id, details);
+        data.allPOIDetails[id] = details;
     }
     public void SpawnCloud()
     {

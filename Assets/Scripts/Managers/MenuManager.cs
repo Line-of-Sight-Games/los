@@ -1225,7 +1225,13 @@ public class MenuManager : MonoBehaviour, IDataPersistence
             if (poi == null)
                 continue;
 
-            bool shouldRender = OverrideView || poi.revealed || (poi.PlacedBy == null || poi.PlacedBy.soldierTeam.Equals(GameManager.Instance.currentTeam));
+            bool isCurrentTeamRevealed = GameManager.Instance.currentTeam.Equals(1) ? poi.revealedTeam1 : poi.revealedTeam2;
+
+            bool isFriendly = poi.PlacedBy != null && poi.PlacedBy.soldierTeam.Equals(GameManager.Instance.currentTeam);
+
+            bool isNeutral = poi.PlacedBy == null;
+
+            bool shouldRender = OverrideView || isFriendly || ((isNeutral || !isFriendly) && isCurrentTeamRevealed);
 
             poi.SetVisibility(shouldRender);
         }
@@ -2156,13 +2162,14 @@ public class MenuManager : MonoBehaviour, IDataPersistence
                     Soldier detector = pAlert.soldier;
                     POI poi = pAlert.poi;
 
+                    if (detector.soldierTeam.Equals(1))
+                        poi.revealedTeam1 = true;
+                    else if (detector.soldierTeam.Equals(2))
+                        poi.revealedTeam2 = true;
+
                     //play claymore detect dialogue
                     if (poi.poiType.Equals("claymore"))
-                    {
                         SoundManager.Instance.PlaySoldierDetectClaymore(detector);
-                    }
-
-                    poi.revealed = true;
                 }
                 else if (child.GetComponent<ThermalCamAlertLOS>() != null)
                 {

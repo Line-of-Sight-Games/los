@@ -8,9 +8,9 @@ public class Terminal : POI
     public string terminalType;
     public bool terminalEnabled;
     public List<string> soldiersAlreadyNegotiated;
-    public JArray soldiersAlreadyNegotiatedJArray;
+    [NonSerialized] public JArray soldiersAlreadyNegotiatedJArray;
     public List<string> soldiersAlreadyHacked;
-    public JArray soldiersAlreadyHackedJArray;
+    [NonSerialized] public JArray soldiersAlreadyHackedJArray;
 
     private void Start()
     {
@@ -37,13 +37,10 @@ public class Terminal : POI
 
     public override void LoadData(GameData data)
     {
+        base.LoadData(data);
+
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            poiType = (string)details["poiType"];
-            x = Convert.ToInt32(details["x"]);
-            y = Convert.ToInt32(details["y"]);
-            z = Convert.ToInt32(details["z"]);
-            terrainOn = (string)details["terrainOn"];
             terminalType = (string)details["terminalType"];
             terminalEnabled = (bool)details["terminalEnabled"];
             soldiersAlreadyNegotiatedJArray = (JArray)details["soldiersAlreadyNegotiated"];
@@ -66,26 +63,14 @@ public class Terminal : POI
 
     public override void SaveData(ref GameData data)
     {
-        details = new()
-        {
-            { "poiType", poiType },
-            { "x", x },
-            { "y", y },
-            { "z", z },
-            { "terrainOn", terrainOn },
-            { "terminalType", terminalType },
-            { "terminalEnabled", terminalEnabled },
+        base.SaveData(ref data);
 
-            //save list of soldiers already interacted
-            { "soldiersAlreadyNegotiated", soldiersAlreadyNegotiated },
-            { "soldiersAlreadyHacked", soldiersAlreadyHacked }
-        };
+        details.Add("terminalType", terminalType);
+        details.Add("terminalEnabled", terminalEnabled);
+        details.Add("soldiersAlreadyNegotiated", soldiersAlreadyNegotiated);
+        details.Add("soldiersAlreadyHacked", soldiersAlreadyHacked);
 
-        //add the item in
-        if (data.allPOIDetails.ContainsKey(id))
-            data.allPOIDetails.Remove(id);
-
-        data.allPOIDetails.Add(id, details);
+        data.allPOIDetails[id] = details;
     }
 
     public List<string> SoldiersAlreadyNegotiated

@@ -61,18 +61,16 @@ public class SRFullRadiusCollider : SoldierTriggerCollider
                         Soldier detector = LinkedSoldier;
                         POI poi = poiThatEntered.LinkedPOI;
 
-                        if (poi.placedBy == null)
+                        bool isRevealed = detector.soldierTeam.Equals(1) ? poi.revealedTeam1 : poi.revealedTeam2;
+                        if (isRevealed)
                             return;
 
-                        if (detector.IsOppositeTeamAs(poi.placedBy))
+                        if (poi.placedBy == null || detector.IsOppositeTeamAs(poi.placedBy))
                         {
-                            if (!poi.revealed)
+                            if (detector.stats.P.Val > poi.ActiveC)
                             {
-                                if (detector.stats.P.Val > poi.ActiveC)
-                                {
-                                    MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
-                                    print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) entered the SRFullRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
-                                }
+                                MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
+                                print($"{poiThatEntered.LinkedPOI} ({poiThatEntered.LinkedPOI.X},{poiThatEntered.LinkedPOI.Y},{poiThatEntered.LinkedPOI.Z}) entered the SRFullRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatEntered)}");
                             }
                         }
                     }
@@ -111,18 +109,16 @@ public class SRFullRadiusCollider : SoldierTriggerCollider
                         Soldier detector = LinkedSoldier;
                         POI poi = poiThatStayed.LinkedPOI;
 
-                        if (poi.placedBy == null)
+                        bool isRevealed = detector.soldierTeam.Equals(1) ? poi.revealedTeam1 : poi.revealedTeam2;
+                        if (isRevealed)
                             return;
 
-                        if (detector.IsOppositeTeamAs(poi.placedBy))
+                        if (poi.placedBy == null || detector.IsOppositeTeamAs(poi.placedBy))
                         {
-                            if (!poi.revealed)
+                            if (detector.stats.P.Val > poi.ActiveC)
                             {
-                                if (detector.stats.P.Val > poi.ActiveC)
-                                {
-                                    MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
-                                    print($"{poiThatStayed.LinkedPOI} ({poiThatStayed.LinkedPOI.X},{poiThatStayed.LinkedPOI.Y},{poiThatStayed.LinkedPOI.Z}) stayed in the SRFullRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatStayed)}");
-                                }
+                                MenuManager.Instance.detectionUI.LOSAlertSoldierPOI(detector, poi);
+                                print($"{poiThatStayed.LinkedPOI} ({poiThatStayed.LinkedPOI.X},{poiThatStayed.LinkedPOI.Y},{poiThatStayed.LinkedPOI.Z}) stayed in the SRFullRadiusCollider of {LinkedSoldier.soldierName} at {CollisionPoint(colliderThatStayed)}");
                             }
                         }
                     }

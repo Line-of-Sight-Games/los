@@ -32,17 +32,12 @@ public class ThermalCamera : POI, IAmDisarmable
 
     public override void LoadData(GameData data)
     {
+        base.LoadData(data);
+
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            poiType = (string)details["poiType"];
-            x = Convert.ToInt32(details["x"]);
-            y = Convert.ToInt32(details["y"]);
-            z = Convert.ToInt32(details["z"]);
-            c = Convert.ToInt32(details["c"]);
-            revealed = (bool)details["revealed"];
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
-            placedById = (string)details["placedById"];
             beamHeight = Convert.ToInt32(details["beamHeight"]);
             beamWidth = Convert.ToInt32(details["beamWidth"]);
 
@@ -58,26 +53,14 @@ public class ThermalCamera : POI, IAmDisarmable
 
     public override void SaveData(ref GameData data)
     {
-        details = new()
-        {
-            { "poiType", poiType },
-            { "x", x },
-            { "y", y },
-            { "z", z },
-            { "c", c },
-            { "revealed", revealed },
-            { "facingX", facingX },
-            { "facingY", facingY },
-            { "placedById", placedById },
-            { "beamHeight", beamHeight },
-            { "beamWidth", beamWidth },
-        };
+        base.SaveData(ref data);
 
-        //add the poi in
-        if (data.allPOIDetails.ContainsKey(id))
-            data.allPOIDetails.Remove(id);
+        details.Add("facingX", facingX);
+        details.Add("facingY", facingY);
+        details.Add("beamHeight", beamHeight);
+        details.Add("beamWidth", beamWidth);
 
-        data.allPOIDetails.Add(id, details);
+        data.allPOIDetails[id] = details;
     }
     public float GetBeamSize()
     {

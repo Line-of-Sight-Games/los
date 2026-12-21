@@ -11,7 +11,8 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
     public Soldier placedBy;
     public Sprite poiPortrait;
     public int c;
-    public bool revealed;
+    public bool revealedTeam1;
+    public bool revealedTeam2;
     public Renderer renderer;
 
     public Sprite LoadPortrait(string portraitType)
@@ -38,10 +39,39 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
 
     public virtual void SaveData(ref GameData data)
     {
+        details = new()
+        {
+            { "poiType", poiType },
+            { "x", x },
+            { "y", y },
+            { "z", z },
+            { "terrainOn", terrainOn },
+            { "c", c },
+            { "revealedTeam1", revealedTeam1 },
+            { "revealedTeam2", revealedTeam2 },
+            { "placedById", placedById },
+        };
+
+        if (data.allPOIDetails.ContainsKey(id))
+            data.allPOIDetails.Remove(id);
+
+        data.allPOIDetails.Add(id, details);
     }
 
     public virtual void LoadData(GameData data)
     {
+        if (data.allPOIDetails.TryGetValue(id, out details))
+        {
+            poiType = (string)details["poiType"];
+            x = Convert.ToInt32(details["x"]);
+            y = Convert.ToInt32(details["y"]);
+            z = Convert.ToInt32(details["z"]);
+            terrainOn = (string)details["terrainOn"];
+            c = Convert.ToInt32(details["c"]);
+            revealedTeam1 = (bool)details["revealedTeam1"];
+            revealedTeam2 = (bool)details["revealedTeam2"];
+            placedById = (string)details["placedById"];
+        }
     }
 
     public virtual bool IsDataLoaded { get; }

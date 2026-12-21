@@ -26,15 +26,10 @@ public class ExplosiveBarrel : POI, IAmShootable, IExplosive
 
     public override void LoadData(GameData data)
     {
+        base.LoadData(data);
+
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            //load position
-            poiType = (string)details["poiType"];
-            x = Convert.ToInt32(details["x"]);
-            y = Convert.ToInt32(details["y"]);
-            z = Convert.ToInt32(details["z"]);
-            terrainOn = (string)details["terrainOn"];
-
             //dynamic loading
             MapPhysicalPosition(x, y, z);
             poiPortrait = LoadPortrait(poiType);
@@ -46,20 +41,7 @@ public class ExplosiveBarrel : POI, IAmShootable, IExplosive
 
     public override void SaveData(ref GameData data)
     {
-        details = new()
-        {
-            { "poiType", poiType },
-            { "x", x },
-            { "y", y },
-            { "z", z },
-            { "terrainOn", terrainOn }
-        };
-
-        //add the item in
-        if (data.allPOIDetails.ContainsKey(id))
-            data.allPOIDetails.Remove(id);
-
-        data.allPOIDetails.Add(id, details);
+        base.SaveData(ref data);
     }
 
     public void CheckExplosionBarrel(Soldier explodedBy)

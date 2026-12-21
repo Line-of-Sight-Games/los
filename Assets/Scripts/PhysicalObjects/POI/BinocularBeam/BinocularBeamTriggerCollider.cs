@@ -55,7 +55,9 @@ public class BinocularBeamTriggerCollider : SoldierTriggerCollider
                     POI poi = poiThatEntered.LinkedPOI;
                     if (detector.IsOppositeTeamAs(poi.placedBy))
                     {
-                        if (!poi.revealed)
+                        bool isRevealed = detector.soldierTeam.Equals(1) ? poi.revealedTeam1 : poi.revealedTeam2;
+
+                        if (!isRevealed)
                         {
                             if (detector.stats.P.Val > poi.ActiveC)
                             {
@@ -98,7 +100,9 @@ public class BinocularBeamTriggerCollider : SoldierTriggerCollider
                     POI poi = poiThatStayed.LinkedPOI;
                     if (detector.IsOppositeTeamAs(poi.placedBy))
                     {
-                        if (!poi.revealed)
+                        bool isRevealed = detector.soldierTeam.Equals(1) ? poi.revealedTeam1 : poi.revealedTeam2;
+
+                        if (!isRevealed)
                         {
                             if (detector.stats.P.Val > poi.ActiveC)
                             {

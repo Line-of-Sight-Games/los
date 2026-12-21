@@ -23,15 +23,10 @@ public class DeploymentBeacon : POI, IAmDisarmable
 
     public override void LoadData(GameData data)
     {
+        base.LoadData(data);
+
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            poiType = (string)details["poiType"];
-            x = Convert.ToInt32(details["x"]);
-            y = Convert.ToInt32(details["y"]);
-            z = Convert.ToInt32(details["z"]);
-            terrainOn = (string)details["terrainOn"];
-            placedById = (string)details["placedById"];
-
             //dynamic loading
             MapPhysicalPosition(x, y, z);
             poiPortrait = LoadPortrait(poiType);
@@ -43,21 +38,7 @@ public class DeploymentBeacon : POI, IAmDisarmable
 
     public override void SaveData(ref GameData data)
     {
-        details = new()
-        {
-            { "poiType", poiType },
-            { "x", x },
-            { "y", y },
-            { "z", z },
-            { "terrainOn", terrainOn },
-            { "placedById", placedById }
-        };
-
-        //add the poi in
-        if (data.allPOIDetails.ContainsKey(id))
-            data.allPOIDetails.Remove(id);
-
-        data.allPOIDetails.Add(id, details);
+        base.SaveData(ref data);
     }
     public Sprite DisarmImage { get { return poiPortrait; } }
 

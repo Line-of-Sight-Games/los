@@ -29,14 +29,10 @@ public class DrugCabinet : POI, IHaveInventory
 
     public override void LoadData(GameData data)
     {
+        base.LoadData(data);
+
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            //load position
-            poiType = (string)details["poiType"];
-            x = Convert.ToInt32(details["x"]);
-            y = Convert.ToInt32(details["y"]);
-            z = Convert.ToInt32(details["z"]);
-            terrainOn = (string)details["terrainOn"];
             itemsJArray = (JArray)details["inventory"];
 
             //dynamic loading
@@ -53,23 +49,11 @@ public class DrugCabinet : POI, IHaveInventory
 
     public override void SaveData(ref GameData data)
     {
-        details = new()
-        {
-            { "poiType", poiType },
-            { "x", x },
-            { "y", y },
-            { "z", z },
-            { "terrainOn", terrainOn },
+        base.SaveData(ref data);
 
-            //save inventory
-            { "inventory", Inventory.AllItemIds }
-        };
+        details.Add("inventory", Inventory.AllItemIds);
 
-        //add the item in
-        if (data.allPOIDetails.ContainsKey(id))
-            data.allPOIDetails.Remove(id);
-
-        data.allPOIDetails.Add(id, details);
+        data.allPOIDetails[id] = details;
     }
 
     public void AddItemToDC(Item item)
