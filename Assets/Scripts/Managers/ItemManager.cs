@@ -201,7 +201,7 @@ public class ItemManager : MonoBehaviour, IDataPersistence
 
         return item;
     }
-    public void DestroyItem(Item item)
+    public void DeactivateItem(Item item)
     {
         item.isDestroyed = true;
         item.gameObject.SetActive(false);

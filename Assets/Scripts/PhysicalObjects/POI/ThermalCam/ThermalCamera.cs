@@ -48,9 +48,9 @@ public class ThermalCamera : POI, IAmDisarmable
             MapPhysicalPosition(x, y, z);
 
             c = Convert.ToInt32(details["c"]);
+            revealed = (bool)details["revealed"];
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
-            revealed = (bool)details["revealed"];
             placedById = (string)details["placedById"];
             beamHeight = Convert.ToInt32(details["beamHeight"]);
             beamWidth = Convert.ToInt32(details["beamWidth"]);
@@ -70,6 +70,7 @@ public class ThermalCamera : POI, IAmDisarmable
             { "y", y },
             { "z", z },
             { "c", c },
+            { "revealed", revealed },
             { "facingX", facingX },
             { "facingY", facingY },
             { "placedById", placedById },

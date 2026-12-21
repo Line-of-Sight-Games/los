@@ -52,13 +52,8 @@ public class TooltipPopup : MonoBehaviour
     {
         if (poi == null) return;
 
-        // Use the assigned portrait, or load the appropriate POI portrait.
-        Sprite portrait = poi.poiPortrait != null
-            ? poi.poiPortrait
-            : poi.LoadPortrait(poi.poiType);
-
-        portraitImage.sprite = portrait;
-        portraitImage.enabled = portrait != null;
+        portraitImage.sprite = poi.poiPortrait;
+        portraitImage.enabled = poi.poiPortrait != null;
 
         // Convert the POI type into a readable display name.
         nameText.text = poi.poiType switch

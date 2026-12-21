@@ -1,8 +1,5 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Linq;
-using UnityEngine;
 
 [System.Serializable]
 public class Inventory
@@ -72,14 +69,6 @@ public class Inventory
                 //safe replacement to account for internal item swap glitch
                 linkedInventoryObject.InventorySlots[slotName] = linkedInventoryObject.InventorySlots[slotName].Replace($"{item.Id}", "");
             }
-        }
-    }
-    public void ConsumeItemInSlot(Item item, string slotName)
-    {
-        if (item != null)
-        {
-            RemoveItemFromSlot(item, slotName);
-            ItemManager.Instance.DestroyItem(item);
         }
     }
     public void AddItem(Item item)

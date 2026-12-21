@@ -165,7 +165,7 @@ public class ThrowUI : MonoBehaviour
         {
             if (scatteredOffMap.activeInHierarchy)
             {
-                ActiveSoldier.Instance.S.Inventory.ConsumeItemInSlot(throwItemUI.itemUsed, throwItemUI.itemUsedFromSlotName); //destroy item
+                throwItemUI.itemUsed.ConsumeItem(); //destroy item
                 CloseThrowUI();
             }
             else

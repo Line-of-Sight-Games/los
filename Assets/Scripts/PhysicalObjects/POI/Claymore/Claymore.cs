@@ -48,9 +48,9 @@ public class Claymore : POI, IExplosive, IAmDisarmable
             MapPhysicalPosition(x, y, z);
 
             c = Convert.ToInt32(details["c"]);
+            revealed = (bool)details["revealed"];
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
-            revealed = (bool)details["revealed"];
             placedById = (string)details["placedById"];
         }
 
@@ -67,9 +67,9 @@ public class Claymore : POI, IExplosive, IAmDisarmable
             { "z", z },
             { "terrainOn", terrainOn },
             { "c", c },
+            { "revealed", revealed },
             { "facingX", facingX },
             { "facingY", facingY },
-            { "revealed", revealed },
             { "placedById", placedById }
         };
 

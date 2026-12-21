@@ -1069,7 +1069,7 @@ public class Item : PhysicalObject, IDataPersistence, IHaveInventory
     public void ConsumeItem()
     {
         owner?.Inventory.RemoveItemFromSlot(this, whereEquipped);
-        ItemManager.Instance.DestroyItem(this);
+        ItemManager.Instance.DeactivateItem(this);
     }
     public void TakeDamage(Soldier damagedBy, int damage, List<string> damageSource)
     {

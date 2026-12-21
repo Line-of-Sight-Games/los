@@ -869,15 +869,15 @@ MonoBehaviour:
   allPOIs: []
   poiPrefab: {fileID: 1597756359950321945, guid: f50567f71fd69234ba0aa85168ca3f2d, type: 3}
   explosionPrefab: {fileID: -1821997011535129681, guid: 7e0b59a0c8cd0d14cb9f201c042876b9, type: 3}
-  gbPrefab: {fileID: 2617737012405912099, guid: ab285e6b820e4a148a0e256dc8048b21, type: 3}
-  terminalPrefab: {fileID: 3603739637670453529, guid: f3f0f207d4592e440b5bcecda03b2fe8, type: 3}
-  barrelPrefab: {fileID: 5756195724281787668, guid: 6d6a772bb5d0db840a4e20bcb2fe9f30, type: 3}
-  claymorePrefab: {fileID: 7263452995996032946, guid: 75fcbff7938d29043914aefdbef8b064, type: 3}
+  gbPrefab: {fileID: 4505614509297149303, guid: eae477e2a076c8b46b3136e8a6a21160, type: 3}
+  terminalPrefab: {fileID: 6460219631118414363, guid: 10173283319294143bef3c04986fd607, type: 3}
+  barrelPrefab: {fileID: 5287696149068473559, guid: 7184aae927c46a64ba186d485ac63b7f, type: 3}
+  claymorePrefab: {fileID: 4144957225954275338, guid: 083ab1f3f22039e4088662e69ab2ec81, type: 3}
   smokeCloudPrefab: {fileID: 7351464528444810791, guid: fcdafbebb31ab3c48b03f7abfbc68986, type: 3}
   tabunCloudPrefab: {fileID: 932342994221340232, guid: ea087c56ab9c6dc48a1bf50c4a775ac1, type: 3}
-  deploymentBeaconPrefab: {fileID: 4781372313999233335, guid: 9cb9eb5842eff8f43b5958a724ad7d56, type: 3}
-  thermalCamPrefab: {fileID: -8973163453498973134, guid: 6ecc1cf434031034596e28a711a466b1, type: 3}
-  drugCabinetPrefab: {fileID: 2403354058921741347, guid: 197a6022fdd156e4685261b31922931b, type: 3}
+  deploymentBeaconPrefab: {fileID: 648153574092355466, guid: 5f1a2a147add7704ba3bcc3661119f9e, type: 3}
+  thermalCamPrefab: {fileID: 224147706309864345, guid: 3c0e92025061a144eb19969c7daf445a, type: 3}
+  drugCabinetPrefab: {fileID: 5832061271959214788, guid: b4c6229bc56f8d34b8e813135200897d, type: 3}
   binocularStripPrefab: {fileID: 8801930071501971075, guid: 0071d2d3e0b909a4d96f27add070f58e, type: 3}
   explosiveBarrelSprite: {fileID: 21300000, guid: 214604b1ccf62984d921794af7353b9f, type: 3}
   goodyBoxSprite: {fileID: 21300000, guid: 249339a2d2546af47aadb88e5b6c89fd, type: 3}
@@ -170349,10 +170349,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectionAlertsPanel: {fileID: 79814922}
   allSoldierDetectionAlerts: []
-  allClaymoreDetectionAlerts: []
+  allPOIDetectionAlerts: []
   allThermalCamDetectionAlerts: []
   soldierAlertLOSPrefab: {fileID: 5127266957262803186, guid: 251448cae36014d42a80972425493e86, type: 3}
-  claymoreAlertLosPrefab: {fileID: 1861039008879830950, guid: 790cddc5858fbe848a3e392ae6f0774a, type: 3}
+  poiAlertLosPrefab: {fileID: 0}
   thermalCamAlertLosPrefab: {fileID: 4085639784805218323, guid: 450aa92cefc57a44aa0cff488dae74a5, type: 3}
   illusionistButton: {fileID: 260937778}
   illusionistMoveTriggered: 0
