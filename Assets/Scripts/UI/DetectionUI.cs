@@ -7,13 +7,13 @@ using UnityEngine.UI;
 public class DetectionUI : MonoBehaviour
 {
     public Transform detectionAlertsPanel;
-    public List<SoldierAlertLOS> allSoldierDetectionAlerts;
-    public List<POIAlertLOS> allPOIDetectionAlerts;
-    public List<ThermalCamAlertLOS> allThermalCamDetectionAlerts;
+    public List<SoldierAlertLOS> allSoldierDetectionAlerts = new();
+    public List<POIAlertLOS> allPOIDetectionAlerts = new();
+    public List<ThermalCamAlertLOS> allThermalCamDetectionAlerts = new();
 
     public SoldierAlertLOS soldierAlertLOSPrefab;
-    public POIAlertLOS poiAlertLosPrefab;
-    public ThermalCamAlertLOS thermalCamAlertLosPrefab;
+    public POIAlertLOS poiAlertLOSPrefab;
+    public ThermalCamAlertLOS thermalCamAlertLOSPrefab;
 
     public GameObject illusionistButton;
 
@@ -114,31 +114,47 @@ public class DetectionUI : MonoBehaviour
 
 
 
-    //los alarts claymore
+    // LOS alerts POI
     public bool LOSAlertPOIAlreadyExists(Soldier s1, POI poi)
     {
         foreach (POIAlertLOS alert in allPOIDetectionAlerts)
         {
-            if (alert.soldier == s1 && alert.poi == poi) //alert already exists
+            if (alert != null && alert.soldier == s1 && alert.poi == poi)
                 return true;
         }
         return false;
     }
+
+    public POIAlertLOS ExistingLOSAlertPOI(Soldier s1, POI poi)
+    {
+        foreach (POIAlertLOS alert in allPOIDetectionAlerts)
+        {
+            if (alert != null && alert.soldier == s1 && alert.poi == poi)
+                return alert;
+        }
+        return null;
+    }
+
     public POIAlertLOS CreateLOSAlertPOI(Soldier s1, POI poi)
     {
-        //create and add to list
-        POIAlertLOS detectionAlert = Instantiate(poiAlertLosPrefab, detectionAlertsPanel).Init(s1, poi);
+        // Create and add to list
+        POIAlertLOS detectionAlert = Instantiate(poiAlertLOSPrefab, detectionAlertsPanel).Init(s1, poi);
         allPOIDetectionAlerts.Add(detectionAlert);
 
-        //try to open detectionUI
+        // Try to open detection UI
         MenuManager.Instance.StartCoroutine(MenuManager.Instance.OpenDetectionAlertUI());
 
         return detectionAlert;
     }
+
     public void LOSAlertSoldierPOI(Soldier detector, POI poi)
     {
-        if (!LOSAlertPOIAlreadyExists(detector, poi))
-            CreateLOSAlertPOI(detector, poi);
+        POIAlertLOS detectionAlert;
+
+        if (LOSAlertPOIAlreadyExists(detector, poi))
+            detectionAlert = ExistingLOSAlertPOI(detector, poi);
+        else
+            detectionAlert = CreateLOSAlertPOI(detector, poi);
     }
 
 
@@ -171,7 +187,7 @@ public class DetectionUI : MonoBehaviour
     public ThermalCamAlertLOS CreateLOSAlertThermal(ThermalCamera tc, Soldier s1)
     {
         //create and add to list
-        ThermalCamAlertLOS detectionAlert = Instantiate(thermalCamAlertLosPrefab, detectionAlertsPanel).Init(s1, tc);
+        ThermalCamAlertLOS detectionAlert = Instantiate(thermalCamAlertLOSPrefab, detectionAlertsPanel).Init(s1, tc);
         allThermalCamDetectionAlerts.Add(detectionAlert);
 
         //try to open detectionUI

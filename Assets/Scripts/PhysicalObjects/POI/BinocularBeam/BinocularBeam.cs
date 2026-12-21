@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
 
 public class BinocularBeam : POI
@@ -12,10 +11,6 @@ public class BinocularBeam : POI
     public bool flashMode;
     public int turnsActive;
 
-    private void Update()
-    {
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
-    }
     public BinocularBeam Init(Vector3 location, Tuple<int, int, int, string> otherDetails, string mode)
     {
         id = GenerateGuid();
@@ -23,21 +18,20 @@ public class BinocularBeam : POI
         x = (int)location.x;
         y = (int)location.y;
         z = 0;
-        MapPhysicalPosition(x, y, z);
-
         facingX = otherDetails.Item1;
         facingY = otherDetails.Item2;
         turnsActive = otherDetails.Item3;
         placedById = otherDetails.Item4;
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
-
-        beamHeight = GameManager.Instance.maxZ;
-        beamWidth = GetBeamSize();
-        beam.Init(transform.position, HelperFunctions.ConvertMathPosToPhysicalPos(new(facingX, facingY, 0)), beamHeight, beamWidth);
-
         //set flash mode
         if (mode.Equals("Flash"))
             flashMode = true;
+
+        //dynamic loading
+        MapPhysicalPosition(x, y, z);
+        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
+        beamHeight = GameManager.Instance.maxZ;
+        beamWidth = GetBeamSize();
+        beam.Init(transform.position, HelperFunctions.ConvertMathPosToPhysicalPos(new(facingX, facingY, Z)), beamHeight, beamWidth);
 
         return this;
     }
@@ -49,8 +43,6 @@ public class BinocularBeam : POI
             x = Convert.ToInt32(details["x"]);
             y = Convert.ToInt32(details["y"]);
             z = Convert.ToInt32(details["z"]);
-            MapPhysicalPosition(x, y, z);
-
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
             turnsActive = Convert.ToInt32(details["turnsActive"]);
@@ -58,6 +50,9 @@ public class BinocularBeam : POI
             beamHeight = Convert.ToInt32(details["beamHeight"]);
             beamWidth = Convert.ToInt32(details["beamWidth"]);
 
+            //dynamic loading
+            MapPhysicalPosition(x, y, z);
+            placedBy = SoldierManager.Instance.FindSoldierById(placedById);
             beam.Init(transform.position, HelperFunctions.ConvertMathPosToPhysicalPos(new(facingX, facingY, Z)), beamHeight, beamWidth);
         }
 

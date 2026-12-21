@@ -250,6 +250,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!136 &4332433177688512971
 CapsuleCollider:
@@ -389,6 +390,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2958959731236349708
 GameObject:
@@ -478,6 +480,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4380717690802720389
 GameObject:
@@ -544,6 +547,7 @@ MonoBehaviour:
   revealed: 0
   usedAP: 0
   usedMP: 0
+  turnEnded: 0
   patriotic: 0
   bloodLettedThisTurn: 0
   illusionedThisMove: 0
@@ -558,6 +562,9 @@ MonoBehaviour:
   losCheck: 0
   isSpeaking: 0
   politicianUsed: 0
+  isZombie: 0
+  catafalqueAvailable: 0
+  catafalquedThisTurn: 0
   causeOfLosCheck: no change
   hp: 6
   ap: 0
@@ -593,6 +600,12 @@ MonoBehaviour:
   isSpotting: 
   glucoState: 
   binocularBeamId: 
+  lastSoldierBinoced: 
+  fallenSoldierName: 
+  flinchLocation: 
+  zombieType: 
+  stats:
+    soldierBelongsTo: {fileID: 0}
   inventory:
     itemPrefab: {fileID: 0}
   state: []
@@ -609,6 +622,7 @@ MonoBehaviour:
   isSpottedBy: []
   plannerGunsBlessed: []
   gunnerGunsBlessed: []
+  fallenSoldierList: []
   itemPrefab: {fileID: 4690525424084030571, guid: 9861933c9c6ad5c47a543593cd6719de, type: 3}
   SRColliderFullPhysical: {fileID: 2001781169452050052}
   SRColliderHalfPhysical: {fileID: 2958959731236349708}
@@ -722,6 +736,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7976586487994772518
 GameObject:

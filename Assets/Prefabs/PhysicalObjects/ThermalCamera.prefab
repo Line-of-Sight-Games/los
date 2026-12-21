@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 933262065247436618}
   - component: {fileID: 224147706309864345}
-  - component: {fileID: 2744008913212848333}
   - component: {fileID: 4211043234852642823}
   - component: {fileID: 3512462546870517566}
   - component: {fileID: 2684334046106854294}
@@ -71,32 +70,6 @@ MonoBehaviour:
   beamWidth: 0
   beam: {fileID: 3572514013299819281}
   isDataLoaded: 0
---- !u!114 &2744008913212848333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 933262065247436625}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed230f75d10077e4698ca0fc7e7f99ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  objectName: 
-  id: 
-  terrainOn: 
-  x: 0
-  y: 0
-  z: 0
-  bodyCollider: {fileID: 8750686450485830431}
-  poiType: 
-  placedById: 
-  placedBy: {fileID: 0}
-  poiPortrait: {fileID: 0}
-  c: 0
-  revealed: 0
-  renderer: {fileID: 2684334046106854294}
 --- !u!114 &4211043234852642823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,8 +82,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79a58821fdbe9cf438609cc13a018a52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  linkedBody: {fileID: 2744008913212848333}
-  linkedPOI: {fileID: 2744008913212848333}
+  linkedBody: {fileID: 224147706309864345}
+  linkedPOI: {fileID: 224147706309864345}
 --- !u!33 &3512462546870517566
 MeshFilter:
   m_ObjectHideFlags: 0

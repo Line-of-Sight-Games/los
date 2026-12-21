@@ -60,6 +60,10 @@ public class SRFullRadiusCollider : SoldierTriggerCollider
                     {
                         Soldier detector = LinkedSoldier;
                         POI poi = poiThatEntered.LinkedPOI;
+
+                        if (poi.placedBy == null)
+                            return;
+
                         if (detector.IsOppositeTeamAs(poi.placedBy))
                         {
                             if (!poi.revealed)
@@ -106,6 +110,10 @@ public class SRFullRadiusCollider : SoldierTriggerCollider
                     {
                         Soldier detector = LinkedSoldier;
                         POI poi = poiThatStayed.LinkedPOI;
+
+                        if (poi.placedBy == null)
+                            return;
+
                         if (detector.IsOppositeTeamAs(poi.placedBy))
                         {
                             if (!poi.revealed)

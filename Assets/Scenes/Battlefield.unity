@@ -170352,8 +170352,8 @@ MonoBehaviour:
   allPOIDetectionAlerts: []
   allThermalCamDetectionAlerts: []
   soldierAlertLOSPrefab: {fileID: 5127266957262803186, guid: 251448cae36014d42a80972425493e86, type: 3}
-  poiAlertLosPrefab: {fileID: 0}
-  thermalCamAlertLosPrefab: {fileID: 4085639784805218323, guid: 450aa92cefc57a44aa0cff488dae74a5, type: 3}
+  poiAlertLOSPrefab: {fileID: 1861039008879830950, guid: 790cddc5858fbe848a3e392ae6f0774a, type: 3}
+  thermalCamAlertLOSPrefab: {fileID: 4085639784805218323, guid: 450aa92cefc57a44aa0cff488dae74a5, type: 3}
   illusionistButton: {fileID: 260937778}
   illusionistMoveTriggered: 0
 --- !u!1 &1614314471

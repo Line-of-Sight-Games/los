@@ -3,12 +3,6 @@ using UnityEngine;
 
 public class DeploymentBeacon : POI, IAmDisarmable
 {
-
-    private void Update()
-    {
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
-    }
-
     public DeploymentBeacon Init(Vector3 location, string placedBySoldierId)
     {
         Id = GenerateGuid();
@@ -16,11 +10,13 @@ public class DeploymentBeacon : POI, IAmDisarmable
         X = (int)location.x;
         Y = (int)location.y;
         Z = (int)location.z;
-        MapPhysicalPosition(x, y, z);
+        
         placedById = placedBySoldierId;
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
 
+        //dynamic loading
+        MapPhysicalPosition(x, y, z);
         poiPortrait = LoadPortrait(poiType);
+        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
 
         return this;
     }
@@ -30,14 +26,16 @@ public class DeploymentBeacon : POI, IAmDisarmable
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
             poiType = (string)details["poiType"];
-            poiPortrait = LoadPortrait(poiType);
             x = Convert.ToInt32(details["x"]);
             y = Convert.ToInt32(details["y"]);
             z = Convert.ToInt32(details["z"]);
             terrainOn = (string)details["terrainOn"];
-            MapPhysicalPosition(x, y, z);
-
             placedById = (string)details["placedById"];
+
+            //dynamic loading
+            MapPhysicalPosition(x, y, z);
+            poiPortrait = LoadPortrait(poiType);
+            placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         }
 
         isDataLoaded = true;
@@ -66,5 +64,7 @@ public class DeploymentBeacon : POI, IAmDisarmable
     [SerializeField]
     private bool isDataLoaded;
     public override bool IsDataLoaded { get { return isDataLoaded; } }
+
+    public override Soldier PlacedBy => placedBy;
 }
 

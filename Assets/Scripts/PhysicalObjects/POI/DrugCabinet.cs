@@ -17,7 +17,11 @@ public class DrugCabinet : POI, IHaveInventory
         Y = (int)location.Item1.y;
         Z = (int)location.Item1.z;
         TerrainOn = location.Item2;
+
+        //dynamic loading
         MapPhysicalPosition(x, y, z);
+        poiPortrait = LoadPortrait(poiType);
+        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         inventory = new Inventory(this);
 
         return this;
@@ -33,11 +37,13 @@ public class DrugCabinet : POI, IHaveInventory
             y = Convert.ToInt32(details["y"]);
             z = Convert.ToInt32(details["z"]);
             terrainOn = (string)details["terrainOn"];
-            MapPhysicalPosition(x, y, z);
-
-            //load items
-            inventory = new Inventory(this);
             itemsJArray = (JArray)details["inventory"];
+
+            //dynamic loading
+            MapPhysicalPosition(x, y, z);
+            poiPortrait = LoadPortrait(poiType);
+            placedBy = SoldierManager.Instance.FindSoldierById(placedById);
+            inventory = new Inventory(this);
             foreach (string itemId in itemsJArray)
                 inventoryList.Add(itemId);
         }
@@ -79,4 +85,6 @@ public class DrugCabinet : POI, IHaveInventory
     [SerializeField]
     private bool isDataLoaded;
     public override bool IsDataLoaded { get { return isDataLoaded; } }
+
+    public override Soldier PlacedBy => placedBy;
 }

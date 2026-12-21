@@ -10,7 +10,6 @@ public class Claymore : POI, IExplosive, IAmDisarmable
 
     private void Update()
     {
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         if (Exploded)
             POIManager.Instance.DestroyPOI(this);
     }
@@ -21,16 +20,16 @@ public class Claymore : POI, IExplosive, IAmDisarmable
         x = (int)location.x;
         y = (int)location.y;
         z = (int)location.z;
-        MapPhysicalPosition(x, y, z);
-
         c = otherDetails.Item1;
         facingX = otherDetails.Item2;
         facingY = otherDetails.Item3;
         triggered = otherDetails.Item4;
         placedById = otherDetails.Item5;
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
 
+        //dynamic loading
+        MapPhysicalPosition(x, y, z);
         poiPortrait = LoadPortrait(poiType);
+        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
 
         return this;
     }
@@ -38,20 +37,21 @@ public class Claymore : POI, IExplosive, IAmDisarmable
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
-            //load position
             poiType = (string)details["poiType"];
-            poiPortrait = LoadPortrait(poiType);
             x = Convert.ToInt32(details["x"]);
             y = Convert.ToInt32(details["y"]);
             z = Convert.ToInt32(details["z"]);
             terrainOn = (string)details["terrainOn"];
-            MapPhysicalPosition(x, y, z);
-
             c = Convert.ToInt32(details["c"]);
             revealed = (bool)details["revealed"];
             facingX = Convert.ToInt32(details["facingX"]);
             facingY = Convert.ToInt32(details["facingY"]);
             placedById = (string)details["placedById"];
+
+            //dynamic loading
+            MapPhysicalPosition(x, y, z);
+            poiPortrait = LoadPortrait(poiType);
+            placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         }
 
         isDataLoaded = true;
@@ -153,4 +153,6 @@ public class Claymore : POI, IExplosive, IAmDisarmable
     [SerializeField]
     private bool isDataLoaded;
     public override bool IsDataLoaded { get { return isDataLoaded; } }
+
+    public override Soldier PlacedBy => placedBy;
 }

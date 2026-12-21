@@ -29,6 +29,13 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
             _ => allPortraits.options[0].image,
         };
     }
+
+    public virtual void SetVisibility(bool visible)
+    {
+        if (renderer != null)
+            renderer.enabled = visible;
+    }
+
     public virtual void SaveData(ref GameData data)
     {
     }
@@ -38,6 +45,8 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
     }
 
     public virtual bool IsDataLoaded { get; }
+
+    public virtual Soldier PlacedBy => null;
 
     public int ActiveC
     { get { return c; } }

@@ -19,20 +19,17 @@ public class SmokeCloud : POI
         Y = (int)location.Item1.y;
         Z = (int)location.Item1.z;
         TerrainOn = location.Item2;
-        MapPhysicalPosition(X, Y, Z);
-
         turnsUntilDissipation = 3;
         placedById = thrownBy;
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
 
+        //dynamic loading
+        MapPhysicalPosition(X, Y, Z);
+        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         SpawnCloud();
 
         return this;
     }
-    private void Update()
-    {
-        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
-    }
+
     public override void LoadData(GameData data)
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
@@ -44,11 +41,15 @@ public class SmokeCloud : POI
             z = Convert.ToInt32(details["z"]);
             terrainOn = (string)details["terrainOn"];
             transform.position = new Vector3(x - 0.5f, z + 0.2f, y - 0.5f);
-
             turnsUntilDissipation = Convert.ToInt32(details["turnsUntilDissipation"]);
             alliesAffected = (details["alliesAffected"] as JArray).Select(token => token.ToString()).ToList();
             enemiesAffected = (details["enemiesAffected"] as JArray).Select(token => token.ToString()).ToList();
             placedById = (string)details["placedById"];
+
+            //dynamic loading
+            MapPhysicalPosition(x, y, z);
+            poiPortrait = LoadPortrait(poiType);
+            placedBy = SoldierManager.Instance.FindSoldierById(placedById);
         }
 
         isDataLoaded = true;
@@ -106,4 +107,6 @@ public class SmokeCloud : POI
     [SerializeField]
     private bool isDataLoaded;
     public override bool IsDataLoaded { get { return isDataLoaded; } }
+
+    public override Soldier PlacedBy => placedBy;
 }

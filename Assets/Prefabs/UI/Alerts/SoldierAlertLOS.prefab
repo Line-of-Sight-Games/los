@@ -1409,7 +1409,7 @@ GameObject:
   - component: {fileID: 5627292259881211051}
   - component: {fileID: 4663678771508208206}
   m_Layer: 5
-  m_Name: DetectionAlert
+  m_Name: SoldierAlertLOS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

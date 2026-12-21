@@ -25,10 +25,12 @@ public class Terminal : POI
         y = (int)location.Item1.y;
         z = (int)location.Item1.z;
         terrainOn = location.Item2;
-        MapPhysicalPosition(x, y, z);
         terminalType = type;
 
+        //dynamic loading
+        MapPhysicalPosition(x, y, z);
         poiPortrait = LoadPortrait(poiType);
+        placedBy = SoldierManager.Instance.FindSoldierById(placedById);
 
         return this;
     }
@@ -38,25 +40,23 @@ public class Terminal : POI
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
             poiType = (string)details["poiType"];
-            poiPortrait = LoadPortrait(poiType);
             x = Convert.ToInt32(details["x"]);
             y = Convert.ToInt32(details["y"]);
             z = Convert.ToInt32(details["z"]);
             terrainOn = (string)details["terrainOn"];
-            MapPhysicalPosition(x, y, z);
-
             terminalType = (string)details["terminalType"];
             terminalEnabled = (bool)details["terminalEnabled"];
-
-            //load list of soldier already negotiated
-            soldiersAlreadyNegotiated = new();
             soldiersAlreadyNegotiatedJArray = (JArray)details["soldiersAlreadyNegotiated"];
+            soldiersAlreadyHackedJArray = (JArray)details["soldiersAlreadyHacked"];
+
+            //dynamic loading
+            MapPhysicalPosition(x, y, z);
+            poiPortrait = LoadPortrait(poiType);
+            placedBy = SoldierManager.Instance.FindSoldierById(placedById);
+            soldiersAlreadyNegotiated = new();
             foreach (string soldierId in soldiersAlreadyNegotiatedJArray)
                 soldiersAlreadyNegotiated.Add(soldierId);
-
-            //load list of soldier already hacked
             soldiersAlreadyHacked = new();
-            soldiersAlreadyHackedJArray = (JArray)details["soldiersAlreadyHacked"];
             foreach (string soldierId in soldiersAlreadyHackedJArray)
                 soldiersAlreadyHacked.Add(soldierId);
         }
@@ -102,5 +102,7 @@ public class Terminal : POI
     [SerializeField]
     private bool isDataLoaded;
     public override bool IsDataLoaded { get { return isDataLoaded; } }
+
+    public override Soldier PlacedBy => placedBy;
 }
 

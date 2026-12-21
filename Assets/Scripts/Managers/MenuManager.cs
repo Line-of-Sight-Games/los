@@ -1219,40 +1219,15 @@ public class MenuManager : MonoBehaviour, IDataPersistence
             s.PaintColor();
         }
 
-        // Render claymores
-        foreach (Claymore c in FindObjectsByType<Claymore>())
+        // Render POIs
+        foreach (POI poi in FindObjectsByType<POI>())
         {
-            if (c == null || c.renderer == null)
+            if (poi == null)
                 continue;
 
-            if (OverrideView)
-                c.renderer.enabled = true;
-            else
-            {
-                if (c.revealed ||
-                    (c.placedBy != null && c.placedBy.soldierTeam == GameManager.Instance.currentTeam))
-                    c.renderer.enabled = true;
-                else
-                    c.renderer.enabled = false;
-            }
-        }
+            bool shouldRender = OverrideView || poi.revealed || (poi.PlacedBy == null || poi.PlacedBy.soldierTeam.Equals(GameManager.Instance.currentTeam));
 
-        // Render thermal cameras
-        foreach (ThermalCamera tc in FindObjectsByType<ThermalCamera>())
-        {
-            if (tc == null || tc.beam == null || tc.beam.renderer == null)
-                continue;
-
-            if (OverrideView)
-                tc.beam.renderer.enabled = true;
-            else
-            {
-                if (tc.placedBy != null &&
-                    tc.placedBy.soldierTeam == GameManager.Instance.currentTeam)
-                    tc.beam.renderer.enabled = true;
-                else
-                    tc.beam.renderer.enabled = false;
-            }
+            poi.SetVisibility(shouldRender);
         }
     }
 
