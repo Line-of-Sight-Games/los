@@ -69,13 +69,13 @@ public class ExplosionList : MonoBehaviour
                             //set terminal destroyer to 3 hp
                             if (explodedBy.hp > 3)
                                 explodedBy.TakeDamage(explodedBy, explodedBy.hp - 3, true, new() { "Dipelec" }, Vector3.zero);
-                            POIManager.Instance.DestroyPOI(terminal);
+                            POIManager.Instance.DeactivatePOI(terminal);
                         }
                     }
                     else if (hitByExplosion is DeploymentBeacon deploymentBeacon)
                     {
                         if (child.Find("IsAffected").GetComponent<Toggle>().isOn)
-                            POIManager.Instance.DestroyPOI(deploymentBeacon);
+                            POIManager.Instance.DeactivatePOI(deploymentBeacon);
                     }
                     else if (hitByExplosion is Soldier hitSoldier)
                     {

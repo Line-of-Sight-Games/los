@@ -6,6 +6,7 @@ using System;
 public class POI : PhysicalObject, IAmDetectable, IDataPersistence
 {
     [NonSerialized] public Dictionary<string, object> details;
+    public bool isDestroyed;
     public string poiType;
     public string placedById; 
     public Soldier placedBy;
@@ -41,6 +42,7 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
     {
         details = new()
         {
+            { "isDestroyed", isDestroyed },
             { "poiType", poiType },
             { "x", x },
             { "y", y },
@@ -52,6 +54,8 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
             { "placedById", placedById },
         };
 
+        Debug.Log($"SAVING POI: {poiType} | ID: {id} | isDestroyed: {isDestroyed}");
+
         if (data.allPOIDetails.ContainsKey(id))
             data.allPOIDetails.Remove(id);
 
@@ -62,6 +66,15 @@ public class POI : PhysicalObject, IAmDetectable, IDataPersistence
     {
         if (data.allPOIDetails.TryGetValue(id, out details))
         {
+            isDestroyed = (bool)details["isDestroyed"];
+
+            if (isDestroyed)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            isDestroyed = (bool)details["isDestroyed"];
             poiType = (string)details["poiType"];
             x = Convert.ToInt32(details["x"]);
             y = Convert.ToInt32(details["y"]);

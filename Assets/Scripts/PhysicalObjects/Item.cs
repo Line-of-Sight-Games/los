@@ -300,69 +300,70 @@ public class Item : PhysicalObject, IDataPersistence, IHaveInventory
 
     public void LoadData(GameData data)
     {
-        //load basic item stats
         if (data.allItemDetails.TryGetValue(id, out details))
         {
-            if ((bool)details["isDestroyed"].Equals(true))
+            isDestroyed = (bool)details["isDestroyed"];
+
+            if (isDestroyed)
             {
                 Destroy(gameObject);
+                return;
             }
-            else
+
+            //load basic item stats
+            var tempId = id;
+            itemName = (string)details["itemName"];
+            Init(itemName);
+            id = tempId;
+            ownerId = (string)details["ownerId"];
+            equippableSlots = (details["equippableSlots"] as JArray).Select(token => token.ToString()).ToList();
+            whereEquipped = (string)details["whereEquipped"];
+            weight = Convert.ToInt32(details["weight"]);
+            ammo = Convert.ToInt32(details["ammo"]);
+            ablativeHealth = Convert.ToInt32(details["ablativeHealth"]);
+            charges = Convert.ToInt32(details["charges"]);
+            poisonedBy = (string)details["poisonedBy"];
+            jammingForTurns = Convert.ToInt32(details["jammingForTurns"]);
+            spyingForTurns = Convert.ToInt32(details["spyingForTurns"]);
+
+            //load position
+            x = Convert.ToInt32(details["x"]);
+            y = Convert.ToInt32(details["y"]);
+            z = Convert.ToInt32(details["z"]);
+            MapPhysicalPosition(x, y, z);
+
+            if (IsGun()) //load gun info
             {
-                var tempId = id;
-                itemName = (string)details["itemName"];
-                Init(itemName);
-                id = tempId;
-                ownerId = (string)details["ownerId"];
-                equippableSlots = (details["equippableSlots"] as JArray).Select(token => token.ToString()).ToList();
-                whereEquipped = (string)details["whereEquipped"];
-                weight = Convert.ToInt32(details["weight"]);
-                ammo = Convert.ToInt32(details["ammo"]);
-                ablativeHealth = Convert.ToInt32(details["ablativeHealth"]);
-                charges = Convert.ToInt32(details["charges"]);
-                poisonedBy = (string)details["poisonedBy"];
-                jammingForTurns = Convert.ToInt32(details["jammingForTurns"]);
-                spyingForTurns = Convert.ToInt32(details["spyingForTurns"]);
+                maxClip = Convert.ToInt32(details["maxClip"]);
+                damage = Convert.ToInt32(details["damage"]);
+                critDamage = Convert.ToInt32(details["critDamage"]);
+                cQBU = Convert.ToInt32(details["cQBU"]);
+                cQBA = Convert.ToInt32(details["cQBA"]);
+                shortU = Convert.ToInt32(details["shortU"]);
+                shortA = Convert.ToInt32(details["shortA"]);
+                medU = Convert.ToInt32(details["medU"]);
+                medA = Convert.ToInt32(details["medA"]);
+                longU = Convert.ToInt32(details["longU"]);
+                longA = Convert.ToInt32(details["longA"]);
+                coriolisU = Convert.ToInt32(details["coriolisU"]);
+                coriolisA = Convert.ToInt32(details["coriolisA"]);
+                suppressDrain = Convert.ToInt32(details["suppressDrain"]);
+                cQBSupPen = Convert.ToInt32(details["cQBSupPen"]);
+                shortSupPen = Convert.ToInt32(details["shortSupPen"]);
+                medSupPen = Convert.ToInt32(details["medSupPen"]);
+                longSupPen = Convert.ToInt32(details["longSupPen"]);
+                corSupPen = Convert.ToInt32(details["corSupPen"]);
+                cQBCovDamage = Convert.ToInt32(details["cQBCovDamage"]);
+                shortCovDamage = Convert.ToInt32(details["shortCovDamage"]);
+                medCovDamage = Convert.ToInt32(details["medCovDamage"]);
+                longCovDamage = Convert.ToInt32(details["longCovDamage"]);
+            }
 
-                //load position
-                x = Convert.ToInt32(details["x"]);
-                y = Convert.ToInt32(details["y"]);
-                z = Convert.ToInt32(details["z"]);
-                MapPhysicalPosition(x, y, z);
-
-                if (IsGun()) //load gun info
-                {
-                    maxClip = Convert.ToInt32(details["maxClip"]);
-                    damage = Convert.ToInt32(details["damage"]);
-                    critDamage = Convert.ToInt32(details["critDamage"]);
-                    cQBU = Convert.ToInt32(details["cQBU"]);
-                    cQBA = Convert.ToInt32(details["cQBA"]);
-                    shortU = Convert.ToInt32(details["shortU"]);
-                    shortA = Convert.ToInt32(details["shortA"]);
-                    medU = Convert.ToInt32(details["medU"]);
-                    medA = Convert.ToInt32(details["medA"]);
-                    longU = Convert.ToInt32(details["longU"]);
-                    longA = Convert.ToInt32(details["longA"]);
-                    coriolisU = Convert.ToInt32(details["coriolisU"]);
-                    coriolisA = Convert.ToInt32(details["coriolisA"]);
-                    suppressDrain = Convert.ToInt32(details["suppressDrain"]);
-                    cQBSupPen = Convert.ToInt32(details["cQBSupPen"]);
-                    shortSupPen = Convert.ToInt32(details["shortSupPen"]);
-                    medSupPen = Convert.ToInt32(details["medSupPen"]);
-                    longSupPen = Convert.ToInt32(details["longSupPen"]);
-                    corSupPen = Convert.ToInt32(details["corSupPen"]);
-                    cQBCovDamage = Convert.ToInt32(details["cQBCovDamage"]);
-                    shortCovDamage = Convert.ToInt32(details["shortCovDamage"]);
-                    medCovDamage = Convert.ToInt32(details["medCovDamage"]);
-                    longCovDamage = Convert.ToInt32(details["longCovDamage"]);
-                }
-
-                if (HasInventory()) //load inventory info
-                {
-                    inventory = new Inventory(this);
-                    inventoryList = (details["inventory"] as JArray).Select(token => token.ToString()).ToList();
-                    inventorySlots = JsonConvert.DeserializeObject<Dictionary<string, string>>(details["inventorySlots"].ToString());
-                }
+            if (HasInventory()) //load inventory info
+            {
+                inventory = new Inventory(this);
+                inventoryList = (details["inventory"] as JArray).Select(token => token.ToString()).ToList();
+                inventorySlots = JsonConvert.DeserializeObject<Dictionary<string, string>>(details["inventorySlots"].ToString());
             }
         }
 

@@ -71,7 +71,7 @@ public class DisarmUI : MonoBehaviour
             disarmedItem.X = poiToDisarm.X;
             disarmedItem.Y = poiToDisarm.Y;
             disarmedItem.Z = poiToDisarm.Z;
-            POIManager.Instance.DestroyPOI(poiToDisarm);
+            POIManager.Instance.DeactivatePOI(poiToDisarm);
 
             ActiveSoldier.Instance.S.PerformLoudAction(6);
             CloseDisarmUI();

@@ -157,7 +157,7 @@ public class POIManager : MonoBehaviour, IDataPersistence
             data.allPOIDetails =
                 new Dictionary<string, Dictionary<string, object>>();
 
-        POI[] pois = FindObjectsByType<POI>();
+        POI[] pois = FindObjectsByType<POI>(FindObjectsInactive.Include);
 
         foreach (POI poi in pois)
         {
@@ -177,14 +177,15 @@ public class POIManager : MonoBehaviour, IDataPersistence
         Debug.Log($"POIManager saved {pois.Length} POIs.");
     }
 
-    public void DestroyPOI(POI poi)
+    public void DeactivatePOI(POI poi)
     {
-        Destroy(poi.gameObject);
-        RefreshPOIList();
+        poi.isDestroyed = true;
+        poi.gameObject.SetActive(false);
     }
     public void RefreshPOIList()
     {
         allPOIs = FindObjectsByType<POI>().ToList();
+        allPOIIds = allPOIs.Select(poi => poi.id).ToList();
     }
     public POI FindPOIById(string id)
     {

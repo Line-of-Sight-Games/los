@@ -11,7 +11,7 @@ public class Claymore : POI, IExplosive, IAmDisarmable
     private void Update()
     {
         if (Exploded)
-            POIManager.Instance.DestroyPOI(this);
+            POIManager.Instance.DeactivatePOI(this);
     }
     public Claymore Init(Vector3 location, Tuple<int, int, int, bool, string> otherDetails)
     {
@@ -53,12 +53,16 @@ public class Claymore : POI, IExplosive, IAmDisarmable
 
     public override void SaveData(ref GameData data)
     {
+        Debug.Log($"DERIVED SAVE CALLED: {poiType} | {id}");
+
         base.SaveData(ref data);
 
         details.Add("facingX", facingX);
         details.Add("facingY", facingY);
 
         data.allPOIDetails[id] = details;
+
+        Debug.Log($"FINAL POI SAVE: {details["isDestroyed"]}");
     }
     public bool CheckClaymoreTriggered(Soldier triggeringSoldier)
     {

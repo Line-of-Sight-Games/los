@@ -81,7 +81,7 @@ public class ExplosiveBarrel : POI, IAmShootable, IExplosive
         //show explosion ui
         MenuManager.Instance.OpenExplosionUI();
         
-        POIManager.Instance.DestroyPOI(this);
+        POIManager.Instance.DeactivatePOI(this);
     }
     public bool Triggered
     { get { return triggered; } set { triggered = value; } }

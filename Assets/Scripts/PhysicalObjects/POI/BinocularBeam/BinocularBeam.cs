@@ -75,7 +75,7 @@ public class BinocularBeam : POI
 
         yield return new WaitForSeconds(0.01f);
 
-        POIManager.Instance.DestroyPOI(this);
+        POIManager.Instance.DeactivatePOI(this);
     }
     public float GetBeamSize()
     {

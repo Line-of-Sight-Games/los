@@ -3529,7 +3529,7 @@ public class Soldier : PhysicalObject, IDataPersistence, IHaveInventory, IAmShoo
                         }
                     }
                     else
-                        POIManager.Instance.DestroyPOI(cloud);
+                        POIManager.Instance.DeactivatePOI(cloud);
                 }
 
                 if (currentlyInSmoke)
@@ -3572,7 +3572,7 @@ public class Soldier : PhysicalObject, IDataPersistence, IHaveInventory, IAmShoo
                         }
                     }
                     else
-                        POIManager.Instance.DestroyPOI(cloud);
+                        POIManager.Instance.DeactivatePOI(cloud);
                 }
 
                 if (currentlyInTabun)
