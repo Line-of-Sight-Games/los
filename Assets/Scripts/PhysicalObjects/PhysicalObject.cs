@@ -91,4 +91,17 @@ public class PhysicalObject : MonoBehaviour
 
         return false;
     }
+
+    public bool IsVisuallyVisible()
+    {
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+
+        foreach (Renderer renderer in renderers)
+        {
+            if (renderer.enabled && renderer.gameObject.activeInHierarchy)
+                return true;
+        }
+
+        return false;
+    }
 }

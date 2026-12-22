@@ -599,10 +599,7 @@ public class MapCameraController : MonoBehaviour, IPointerEnterHandler, IPointer
 
         Canvas canvas = rawImage.canvas;
 
-        Camera uiCamera =
-            canvas.renderMode == RenderMode.ScreenSpaceOverlay
-                ? null
-                : canvas.worldCamera;
+        Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
 
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
             rawImage.rectTransform,
@@ -683,6 +680,9 @@ public class MapCameraController : MonoBehaviour, IPointerEnterHandler, IPointer
                 hit.collider.GetComponentInParent<PhysicalObject>();
 
             if (physicalObject == null)
+                continue;
+
+            if (!physicalObject.IsVisuallyVisible())
                 continue;
 
             if (!physicalObject.IsBodyCollider(hit.collider))
